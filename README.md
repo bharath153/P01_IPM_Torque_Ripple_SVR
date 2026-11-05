@@ -1,112 +1,52 @@
-# IPM Motor Torque Ripple Predictor via SVR Surrogate
+# IPM Torque-Ripple SVR — Result Snapshot
 
-> **Replacing FEA with Support Vector Regression for electric motor design**
+> Compact result/metadata repository for an SVR surrogate experiment in IPM motor design
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3-orange.svg)](https://scikit-learn.org/)
-[![Domain](https://img.shields.io/badge/Domain-Electric%20Machine%20Design-green.svg)]()
-[![Model](https://img.shields.io/badge/Model-SVR%20RBF%20kernel-purple.svg)]()
+## Status
 
----
+This repository is intentionally kept as a **compact experiment snapshot**. The full electric-motor surrogate-modelling and optimization workflow is documented in the main repository:
 
-## Project Overview
+**[Electric-Motor-Design-Surrogate-Optimization](https://github.com/bharath153/Electric-Motor-Design-Surrogate-Optimization)**
 
-| Item | Detail |
-|------|--------|
-| **Domain** | Electric Machine Design |
-| **ML Model** | SVR (RBF kernel) |
-| **Key Metric** | R² = 0.985 | RMSE = 0.56% |
-| **Tech Stack** | Python, scikit-learn, SVR, GridSearchCV, Permutation Importance, Matplotlib |
+The current repository contains:
+- this README;
+- saved evaluation metrics;
+- Python requirements metadata;
+- repository configuration.
 
----
+It does **not** currently contain the complete training source tree described by older versions of this README, so no incomplete quick-start instructions are presented here.
 
-## Problem Statement
+## Experiment Summary
 
-Replacing FEA with Support Vector Regression for electric motor design. In engineering design, expensive simulations (FEA, CFD, dyno tests) limit the number of configurations that can be evaluated. Machine learning surrogates and classifiers allow rapid exploration of large design spaces, enabling smarter, faster engineering decisions.
+The experiment evaluates Support Vector Regression with an RBF kernel as a surrogate for IPM torque-ripple prediction.
 
----
+Saved metrics are available in:
 
-## Repository Structure
-
-```
-P01_IPM_Torque_Ripple_SVR/
-├── src/
-│   └── train_svr.py              # Main training & evaluation script
-├── plots/                         # Performance & analysis plots
-├── docs/
-│   └── technical_notes.md         # Extended methodology notes
-├── metrics.json                   # Saved evaluation metrics
-├── requirements.txt
-├── .gitignore
-└── README.md
+```text
+metrics.json
 ```
 
----
+The repository reports approximately:
+- R² = 0.985;
+- RMSE = 0.56%.
 
-## Quick Start
+These values should be interpreted in the context of the associated surrogate-modelling dataset and workflow described in the main electric-motor repository.
 
-### 1. Clone & install
-```bash
-git clone https://github.com/bharath153/P01_IPM_Torque_Ripple_SVR.git
-cd P01_IPM_Torque_Ripple_SVR
-pip install -r requirements.txt
-```
+## Main Project
 
-### 2. Run the model
-```bash
-python src/train_svr.py
-```
+For:
+- dataset description;
+- 4,096 IPM design configurations;
+- MATLAB–Python integration;
+- SVR and neural-network surrogate modelling;
+- NSGA-III optimization;
+- Pareto-front analysis;
+- engineering interpretation;
 
-### 3. View results
-All plots are saved to `plots/`. Metrics are saved to `metrics.json`.
+use:
 
----
+**[Computational Intelligence for Electrical Machine Design](https://github.com/bharath153/Electric-Motor-Design-Surrogate-Optimization)**
 
-## Results & Visualizations
+## Why this repository remains public
 
-### Model Performance
-**R² = 0.985 | RMSE = 0.56%**
-
-| Figure | Description |
-|--------|-------------|
-| `fig1_*` | Predicted vs Actual / Confusion Matrix |
-| `fig2_*` | Feature Importance / Anomaly Scores |
-| `fig3_*` | Learning Curve / ROC Curve |
-| `fig4_*` | Design Space / Parametric Study |
-
----
-
-## Methodology
-
-### Data Generation
-Synthetic data is generated using physics-informed equations derived from engineering fundamentals. The data generation pipeline mimics real experimental/simulation data to demonstrate production-grade methodology.
-
-### Model Architecture
-`SVR (RBF kernel)` — selected based on dataset characteristics (size, feature type, required uncertainty quantification).
-
-### Validation Strategy
-- 80/20 train-test split with fixed random seed
-- 5-fold cross-validation for robust metric estimation
-- Held-out test set never used during hyperparameter tuning
-
----
-
-## References & Further Reading
-
-- Forrester, A., Sóbester, A., & Keane, A. (2008). *Engineering Design via Surrogate Modelling*. Wiley.
-- Scikit-learn documentation: [https://scikit-learn.org](https://scikit-learn.org)
-- Relevant SAE/IEEE papers cited in `docs/technical_notes.md`
-
----
-
-## Author
-
-**Bharath Kanaiah Parthiban**  
-M.Sc. Automotive Engineering — Politecnico di Torino (2025)  
-Thesis: *Computational Intelligence for the Design of Electric Machines*
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/YOUR_PROFILE)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/bharath153)
-
----
-
+It preserves a small, independently addressable experiment/result record while the main repository provides the complete engineering narrative.
